@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%% | SpiderDeck</title>
+<meta name="description" content="%%DESCRIPTION%%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+%%CSS%%
+</style>
+</head>
+<body>
+%%HEADER%%
+<div id="prog" style="position:fixed;top:0;left:0;height:6px;width:0;background:#ff2d3d;z-index:50"></div>
+<main><article>
+<h1>%%TITLE%%</h1>
+%%BYLINE%%
+%%CONTENT%%
+</article></main>
+<footer>&copy; %%YEAR%% SpiderDeck</footer>
+<script>(function(){var p=document.getElementById("prog");function u(){var h=document.documentElement;p.style.width=(100*h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+"%";}document.addEventListener("scroll",u,{passive:true});u();})();</script>
+</body>
+</html>

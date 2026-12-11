@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%% | SpiderDeck Reports</title>
+<meta name="description" content="%%DESCRIPTION%%">
+<meta name="robots" content="noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+%%CSS%%
+</style>
+</head>
+<body>
+%%HEADER%%
+<main class="wide"><div class="file">
+<div><span class="stamp">VIEW ONLY</span> %%SEVBADGE%%</div>
+<h1>%%TITLE%%</h1>
+<p class="meta">%%META%%</p>
+<div class="vbar"><div>CASE FILE &middot; PAGE <span id="count">1 / %%PAGECOUNT%%</span></div>
+<div><button id="prev" aria-label="Previous page">&larr;</button><button id="next" aria-label="Next page">&rarr;</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button></div></div>
+<div class="stage" id="stage"><div class="wrap" id="wrap"><img id="pg" alt="Report page" draggable="false"></div></div>
+<p class="meta" style="margin:16px 0 0">Use the arrow buttons or the &larr; &rarr; keys to turn pages. This report is available for viewing only.</p>
+<noscript><p>Please enable JavaScript to view this report.</p></noscript>
+</div></main>
+<footer>&copy; %%YEAR%% SpiderDeck</footer>
+<script>
+(function () {
+  var pages = %%PAGES_JSON%%, i = 0, z = 1;
+  var img = document.getElementById('pg'), cnt = document.getElementById('count');
+  var wrap = document.getElementById('wrap'), stage = document.getElementById('stage');
+  function show(n) {
+    i = Math.max(0, Math.min(pages.length - 1, n));
+    img.src = pages[i];
+    img.alt = 'Page ' + (i + 1) + ' of ' + pages.length;
+    cnt.textContent = (i + 1) + ' / ' + pages.length;
+    stage.scrollTop = 0;
+  }
+  function zoom(d) { z = Math.max(0.6, Math.min(2.5, z + d)); wrap.style.width = (100 * z) + '%'; }
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.getElementById('zin').onclick = function () { zoom(0.2); };
+  document.getElementById('zout').onclick = function () { zoom(-0.2); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].indexOf(e.key.toLowerCase()) > -1) e.preventDefault();
+  });
+  ['contextmenu', 'dragstart', 'selectstart'].forEach(function (t) {
+    stage.addEventListener(t, function (e) { e.preventDefault(); });
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

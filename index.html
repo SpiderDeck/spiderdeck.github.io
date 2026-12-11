@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiderDeck | Cybersecurity Researcher Portfolio</title>
+<meta name="description" content="Writeups, projects and pentest reports by Aniket Jopre, cybersecurity researcher at SpiderDeck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:#0b0b14;font-weight:700;text-decoration:none}a:hover{color:#ff2d3d}
+a:focus-visible,button:focus-visible{outline:3px solid #19e3ff;outline-offset:3px}
+.btn,.nav,.navcta,.card,.pcard,.rrow,.bubble,.cbtn,.go{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+.nav.active{background:#ffe600;color:#0b0b14}
+.marq{display:inline-block;animation:slide 30s linear infinite}
+.marq:hover{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bubble{cursor:pointer}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (hover:hover){
+.btn:hover{transform:translate(-3px,-3px)!important;box-shadow:10px 10px 0 #0b0b14!important;color:#0b0b14;filter:brightness(1.08)}
+.btn:active{transform:translate(3px,3px)!important;box-shadow:0 0 0 #0b0b14!important}
+.nav:hover{background:#ffe600;color:#0b0b14;transform:rotate(-2deg)}
+.navcta:hover{background:#19e3ff!important;color:#0b0b14;transform:translate(-2px,-2px)}
+.card:hover{transform:translate(-4px,-4px) rotate(-0.6deg)!important;box-shadow:12px 12px 0 #0b0b14!important}
+.cbtn:hover{background:#ff2d3d!important;color:#0b0b14!important}
+.pcard:hover{transform:translate(-4px,-4px)!important;box-shadow:12px 12px 0 #ff2d3d!important;border-color:#ffe600!important}
+.pcard a:hover{color:#ffe600}
+.rrow:hover{background:#fff8e1}
+.go:hover{transform:translateX(6px)}
+.bubble:hover{transform:rotate(-4deg) scale(1.1)!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family:'Space Grotesk',sans-serif;color:#0b0b14;background:#ffffff;width:100%;overflow:hidden">
+
+<div style="background:#0b0b14">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1120px;margin:0 auto;padding:16px 32px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#ff2d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="23" r="5" fill="#ff2d3d"/><circle cx="20" cy="15" r="3.5" fill="#ff2d3d"/><path d="M16 21L6 14L3 19M15 24L4 25L3 31M16 27L8 35M24 21L34 14L37 19M25 24L36 25L37 31M24 27L32 35"/></svg>
+<span style="font-family:Bangers,sans-serif;font-size:34px;letter-spacing:0.04em;color:#ffffff;text-shadow:2px 2px 0 #ff2d3d,-2px -2px 0 #19e3ff">SPIDERDECK</span>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:14px">
+<a class="nav" href="#catches" style="color:#ffffff;padding:10px 14px">Catches</a><a class="nav" href="#deck" style="color:#ffffff;padding:10px 14px">The Deck</a><a class="nav" href="#field" style="color:#ffffff;padding:10px 14px">Field Reports</a>
+<a class="navcta" href="#web" style="background:#ffe600;border:3px solid #ffffff;padding:8px 16px;min-height:44px;box-sizing:border-box">Contact</a>
+</div>
+</div>
+</div>
+
+<div style="background-color:#fff8e1;background-image:radial-gradient(rgba(255,45,61,0.3) 2px,transparent 2.4px);background-size:16px 16px">
+<div style="max-width:1120px;margin:0 auto;padding:72px 32px 96px;box-sizing:border-box;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:24px">
+<span style="align-self:flex-start;background:#ffe600;border:3px solid #0b0b14;box-shadow:4px 4px 0 #0b0b14;padding:6px 14px;font-weight:700;font-size:14px;transform:rotate(-2deg)">CYBER SECURITY RESEARCHER &amp; ETHICAL HACKER @ANIKET JOPRE</span>
+<h1 style="margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:104px;line-height:0.95;letter-spacing:0.02em;text-shadow:4px 4px 0 #19e3ff,-3px -3px 0 #ff2d3d">CRAWLING THE WEB FOR BUGS.</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;font-weight:500;max-width:500px;background:#ffffff;border:3px solid #0b0b14;padding:14px 18px">Security isn’t built on fear. It’s built on the value of what you stand to lose...!</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<a class="btn" href="#catches" style="background:#ff2d3d;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:14px 24px;min-height:44px;box-sizing:border-box;font-size:16px">SEE THE CATCHES</a>
+<a class="btn" href="#web" style="background:#ffffff;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:14px 24px;min-height:44px;box-sizing:border-box;font-size:16px">HIRE SPIDERDECK</a>
+</div>
+</div>
+<div style="flex:1 1 380px;display:flex;justify-content:center">
+<div class="panel" style="position:relative;width:100%;max-width:420px;background:#0b0b14;border:5px solid #0b0b14;box-shadow:10px 10px 0 #ff2d3d;transform:rotate(2deg);box-sizing:border-box">
+<div style="background:#ffe600;border-bottom:4px solid #0b0b14;padding:8px 14px;font-size:13px;font-weight:700">MEANWHILE, IN 127.0.0.1:3306...</div>
+<img src="assets/img/hero.jpg" alt="A masked hero at a computer showing a facility map in a control room" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:60% 70%;background:#0b0b14">
+<div class="bubble" aria-hidden="true" style="position:absolute;right:-14px;top:56px;background:#ffffff;border:4px solid #0b0b14;border-radius:24px;padding:10px 16px;font-family:Bangers,sans-serif;font-size:26px;transform:rotate(4deg)">FOUND A BUG!</div>
+<div style="background:#ffffff;border-top:4px solid #0b0b14;padding:10px 14px;font-size:13px;font-weight:700">[CVE-XXXX-XXXX] · [severity] · [target]</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="background:#0b0b14;color:#ffe600;transform:rotate(-1.5deg);margin:-28px -20px 0;position:relative;border-top:4px solid #ffe600;border-bottom:4px solid #ffe600">
+<div style="padding:14px 0;font-family:Bangers,sans-serif;font-size:28px;letter-spacing:0.12em;overflow:hidden;white-space:nowrap"><div class="marq">RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · RECON · EXPLOIT · REPORT · REPEAT · </div></div>
+</div>
+
+<div id="catches" style="max-width:1120px;margin:0 auto;padding:96px 32px 48px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:36px">
+<h2 style="margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:52px;letter-spacing:0.03em;background:#19e3ff;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:4px 20px;transform:rotate(-1deg)">FRESH CATCHES</h2>
+<span style="font-weight:700;font-size:15px">Writeups and research</span>
+</div>
+<div style="display:flex;gap:28px;flex-wrap:wrap">
+<!--WRITEUPS:START-->
+<!--WRITEUPS:END-->
+</div>
+<p style="margin:28px 0 0"><a class="go" href="writeups/index.html" style="text-decoration:underline;display:inline-block">SEE ALL CATCHES &rarr;</a></p>
+</div>
+
+<div id="deck" style="background:#0b0b14;color:#ffffff;margin-top:56px">
+<div style="max-width:1120px;margin:0 auto;padding:80px 32px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:36px">
+<h2 style="margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:52px;letter-spacing:0.03em;color:#ffe600;text-shadow:3px 3px 0 #ff2d3d">THE DECK</h2>
+<span style="font-weight:700;font-size:15px;color:#cbd5e1">Tools and projects</span>
+</div>
+<div style="display:flex;gap:28px;flex-wrap:wrap">
+<div class="pcard" style="flex:1 1 440px;border:4px solid #19e3ff;box-shadow:8px 8px 0 #ff2d3d;padding:28px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<div style="font-family:Bangers,sans-serif;font-size:34px;letter-spacing:0.03em">[PROJECT NAME]</div>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#e2e8f0">[What the tool does and the problem it solves.]</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700"><span style="background:#ffe600;color:#0b0b14;padding:4px 10px">[python]</span><span style="background:#ff8fd8;color:#0b0b14;padding:4px 10px">[open source]</span></div>
+<a href="#" style="color:#19e3ff">View repo →</a>
+</div>
+<div class="pcard" style="flex:1 1 440px;border:4px solid #19e3ff;box-shadow:8px 8px 0 #ff2d3d;padding:28px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<div style="font-family:Bangers,sans-serif;font-size:34px;letter-spacing:0.03em">[PROJECT NAME]</div>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#e2e8f0">[What the tool does and the problem it solves.]</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700"><span style="background:#ffe600;color:#0b0b14;padding:4px 10px">[language]</span><span style="background:#ff8fd8;color:#0b0b14;padding:4px 10px">[open source]</span></div>
+<a href="#" style="color:#19e3ff">View repo →</a>
+</div>
+</div>
+</div>
+</div>
+
+<div id="field" style="max-width:1120px;margin:0 auto;padding:88px 32px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+<h2 style="margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:52px;letter-spacing:0.03em;background:#ff8fd8;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:4px 20px;transform:rotate(1deg)">FIELD REPORTS</h2>
+<span style="font-weight:700;font-size:15px">Sample pentest reports</span>
+</div>
+<div style="border:4px solid #0b0b14;box-shadow:8px 8px 0 #0b0b14">
+<!--REPORTS:START-->
+<!--REPORTS:END-->
+</div>
+</div>
+
+<div id="web" style="background:#ff2d3d;border-top:6px solid #0b0b14;background-image:radial-gradient(rgba(11,11,20,0.22) 2px,transparent 2.4px);background-size:16px 16px">
+<div style="max-width:1120px;margin:0 auto;padding:88px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<div style="font-weight:700;font-size:15px;letter-spacing:0.08em">OPEN TO INTERNSHIPS, COLLABORATIONS AND SECURITY RESEARCH</div>
+<div style="font-family:Bangers,sans-serif;font-size:88px;line-height:0.95;letter-spacing:0.02em;text-shadow:4px 4px 0 #ffe600">DROP A LINE IN THE WEB.</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<a class="btn" href="#" style="background:#ffffff;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:14px 24px;min-height:44px;box-sizing:border-box">[your@email.com]</a>
+<a class="btn" href="#" style="background:#ffe600;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:14px 24px;min-height:44px;box-sizing:border-box">[GitHub]</a>
+<a class="btn" href="#" style="background:#19e3ff;border:4px solid #0b0b14;box-shadow:6px 6px 0 #0b0b14;padding:14px 24px;min-height:44px;box-sizing:border-box">[LinkedIn]</a>
+</div>
+<div style="font-size:14px;font-weight:700">PGP: [fingerprint] · © SpiderDeck [year]</div>
+</div>
+</div>
+
+</div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var canHover=window.matchMedia('(hover: hover)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var el=e.target;el.classList.add('in');io.unobserve(el);
+      setTimeout(function(){el.classList.remove('reveal','in');},800);}
+  });},{threshold:0.12});
+  document.querySelectorAll('.card,.pcard,.rrow').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+}
+var links=document.querySelectorAll('a.nav');
+if('IntersectionObserver' in window&&links.length){
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}
+  });},{rootMargin:'-40% 0px -55% 0px'});
+  ['catches','deck','field','web'].forEach(function(id){var t=document.getElementById(id);if(t)so.observe(t);});
+}
+var panel=document.querySelector('.panel');
+if(panel&&canHover&&!reduce){
+  panel.style.transition='transform .15s ease-out';
+  panel.addEventListener('mousemove',function(e){
+    var r=panel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+    panel.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) rotate(2deg)';
+  });
+  panel.addEventListener('mouseleave',function(){panel.style.transform='rotate(2deg)';});
+}
+var bubble=document.querySelector('.bubble');
+if(bubble){var words=['FOUND A BUG!','XSS!','SQLi!','IDOR!','SSRF!','GOT ROOT!'],k=0;
+  bubble.addEventListener('click',function(){k=(k+1)%words.length;bubble.textContent=words[k];});}
+})();
+</script>
+</body>
+</html>
